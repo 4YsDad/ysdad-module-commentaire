@@ -49,7 +49,7 @@ class YsdadCommentaire {
     int imagesMax = 5,
     int octetsMaxTotal = 850 * 1024,
     InfosSupplementaires? infosSupplementaires,
-    String? langue,
+    String? langue = 'fr',
   }) {
     _config = YsdadCommentaireConfig(
       nomAppli: nomAppli,
@@ -129,7 +129,7 @@ class YsdadCommentaireConfig {
     this.imagesMax = 5,
     this.octetsMaxTotal = 850 * 1024,
     this.infosSupplementaires,
-    this.langue,
+    this.langue = 'fr',
   });
 
   final String nomAppli;
@@ -148,7 +148,8 @@ class YsdadCommentaireConfig {
   final int octetsMaxTotal;
   final InfosSupplementaires? infosSupplementaires;
 
-  /// Langue imposée (fr, en, es). Sinon celle de l'appli.
+  /// Langue imposée (fr, en, es). Français par défaut ; `null` = suivre la
+  /// langue de l'appli (Localizations), pour une appli multilingue.
   final String? langue;
 }
 

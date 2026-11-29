@@ -10,6 +10,7 @@ import 'config.dart';
 import 'envoyeurs.dart';
 import 'images.dart';
 import 'modele.dart';
+import 'bulle.dart';
 import 'presse_papiers.dart';
 import 'textes.dart';
 
@@ -657,7 +658,8 @@ class IconeCommentaireIntegree extends StatelessWidget {
       width: 44,
       height: 44,
       decoration: BoxDecoration(color: couleur, shape: BoxShape.circle),
-      child: const Icon(Icons.chat, color: Colors.white, size: 22),
+      alignment: Alignment.center,
+      child: PhylactereEngrenage(taille: 26, couleurEngrenage: couleur),
     );
   }
 }

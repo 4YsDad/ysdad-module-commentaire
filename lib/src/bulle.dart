@@ -167,7 +167,7 @@ class _ZoneBulleState extends State<_ZoneBulle> {
   }
 }
 
-/// Icône ronde avec un phylactère blanc contenant des lignes de texte.
+/// Icône ronde avec un phylactère blanc contenant une roue d'engrenage.
 class IconeCommentaireYsdad extends StatelessWidget {
   const IconeCommentaireYsdad({
     super.key,
@@ -208,9 +208,50 @@ class IconeCommentaireYsdad extends StatelessWidget {
             ],
           ),
           alignment: Alignment.center,
-          // Material « chat » : phylactère plein avec trois lignes de texte.
-          child: Icon(Icons.chat, color: couleurIcone, size: taille * 0.5),
+          child: PhylactereEngrenage(
+            taille: taille * 0.6,
+            couleurBulle: couleurIcone,
+            couleurEngrenage: couleur,
+          ),
         ),
+      ),
+    );
+  }
+}
+
+/// Phylactère (bulle de dialogue) avec une roue d'engrenage au centre.
+///
+/// Bulle de couleur [couleurBulle] (blanc par défaut) et engrenage de couleur
+/// [couleurEngrenage] (bleu Ysdad par défaut). Net à toutes les tailles
+/// (icônes vectorielles Material).
+class PhylactereEngrenage extends StatelessWidget {
+  const PhylactereEngrenage({
+    super.key,
+    this.taille = 28,
+    this.couleurBulle = Colors.white,
+    this.couleurEngrenage = kYsdadBleu,
+  });
+
+  final double taille;
+  final Color couleurBulle;
+  final Color couleurEngrenage;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: taille,
+      height: taille,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Icon(Icons.chat_bubble, size: taille, color: couleurBulle),
+          // La partie ronde de la bulle est un peu au-dessus du centre
+          // (la pointe est en bas à gauche).
+          Positioned(
+            top: taille * 0.14,
+            child: Icon(Icons.settings, size: taille * 0.52, color: couleurEngrenage),
+          ),
+        ],
       ),
     );
   }

@@ -10,7 +10,7 @@
   commentaire de 3 caractères minimum ; images jointes (Photo, Fichier, Coller,
   glisser-déposer / Ctrl+V) ; position GPS ; boutons Annuler et Envoyer (vert).
 - Icône flottante ronde, déplaçable, en avant-plan de toute l'appli (sinon de chaque page),
-  position mémorisée. Icône : phylactère blanc avec des lignes de texte.
+  position mémorisée. Icône : phylactère blanc avec une roue d'engrenage à l'intérieur (t188u, remplace les lignes de texte).
 - Couleurs : bleu 💙 par défaut. Jamais d'orange, de kaki ni de beige.
 - Premier usage : Jeu du 12.
 
