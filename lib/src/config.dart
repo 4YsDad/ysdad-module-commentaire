@@ -156,9 +156,9 @@ class YsdadCommentaireConfig {
 class _ObservateurPages extends NavigatorObserver {
   void _noter(Route<dynamic>? route) {
     if (route == null || route is PopupRoute) return;
+    // Seules les routes nommées donnent un nom utile ; sinon « — ».
     final nom = route.settings.name;
-    YsdadCommentaire.pageCourante.value =
-        (nom != null && nom.isNotEmpty) ? nom : route.runtimeType.toString();
+    YsdadCommentaire.pageCourante.value = (nom != null && nom.isNotEmpty) ? nom : null;
   }
 
   @override
