@@ -15,6 +15,8 @@ L'usager peut la **déplacer du doigt** (la position est mémorisée) et la touc
 Chaque commentaire arrive par courriel dans **4ysdad@gmail.com** avec le nom de l'appli, la version,
 la plateforme, le type, le texte, le GPS et les images. L'adresse personnelle n'est jamais utilisée.
 
+![Bulle](capture-bulle.png) ![Fenêtre Commentaire](capture-fenetre.png)
+
 Textes en français par défaut ; anglais et espagnol inclus. Bleu par défaut (aucun orange).
 Fonctionne sur Android, iPhone et en version web (Flutter).
 
