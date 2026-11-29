@@ -14,10 +14,21 @@
 - Couleurs : bleu 💙 par défaut. Jamais d'orange, de kaki ni de beige.
 - Premier usage : Jeu du 12.
 
-## En cours
+- 29 nov. 2026 (t187u) : module créé à neuf d'après les captures (pas de code de Ciné-Surveillance),
+  avec un vrai envoi par courriel. Il devient le standard pour toutes les applis.
+- Envoi : document Firestore `commentaires_programmeur` + fonction Firebase `envoyerCommentaireProgrammeur`
+  (nodemailer, Gmail de 4ysdad avec mot de passe d'application en secret). Destinataire fixé côté serveur.
 
-- [ ] Paquet `ysdad_commentaire` v1.0.0 (bulle, fenêtre, envoi, courriel)
+## Fait
 
-## En attente du feu vert de Patrick
+- [x] Paquet `ysdad_commentaire` v1.0.0 (bulle, fenêtre, images, GPS, textes fr/en/es, tests)
+- [x] Fonction Firebase de référence et extrait de règles (`backend/`)
 
-- Rien encore.
+## En attente de Patrick
+
+- Créer le mot de passe d'application Gmail de 4ysdad@gmail.com (validation en deux étapes requise).
+- Feu vert pour déployer la fonction et les règles dans chaque projet Firebase (Jeu du 12 en premier).
+
+## Plus tard
+
+- Glisser-déposer d'images sur Windows natif (aujourd'hui : version web seulement).
