@@ -248,8 +248,8 @@ class PhylactereEngrenage extends StatelessWidget {
           // La partie ronde de la bulle est un peu au-dessus du centre
           // (la pointe est en bas à gauche).
           Positioned(
-            top: taille * 0.14,
-            child: Icon(Icons.settings, size: taille * 0.52, color: couleurEngrenage),
+            top: taille * 0.11,
+            child: Icon(Icons.settings, size: taille * 0.58, color: couleurEngrenage),
           ),
         ],
       ),

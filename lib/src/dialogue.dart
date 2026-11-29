@@ -447,7 +447,7 @@ class _YsdadCommentaireDialogueState extends State<YsdadCommentaireDialogue> {
       initialValue: _type,
       isExpanded: true,
       dropdownColor: _fondHaut,
-      decoration: InputDecoration(labelText: t.choisirType),
+      decoration: const InputDecoration(),
       hint: Text(t.choisirType, style: const TextStyle(color: Colors.white54)),
       items: [
         for (final ty in TypeCommentaire.values)
