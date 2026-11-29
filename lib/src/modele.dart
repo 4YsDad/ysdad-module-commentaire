@@ -35,33 +35,6 @@ class ImageJointe {
   int get taille => octets.lengthInBytes;
 }
 
-/// Position GPS au moment du commentaire.
-class PositionCommentaire {
-  const PositionCommentaire({
-    required this.latitude,
-    required this.longitude,
-    this.precision,
-  });
-
-  final double latitude;
-  final double longitude;
-
-  /// Précision en mètres, si connue.
-  final double? precision;
-
-  String get texte =>
-      '${latitude.toStringAsFixed(6)}, ${longitude.toStringAsFixed(6)}';
-
-  Uri get lienCarte =>
-      Uri.parse('https://www.google.com/maps?q=$latitude,$longitude');
-
-  Map<String, Object?> versMap() => {
-        'latitude': latitude,
-        'longitude': longitude,
-        'precision': precision,
-      };
-}
-
 /// Tout ce que l'usager envoie, avec le contexte de l'appli.
 class CommentaireYsdad {
   const CommentaireYsdad({
@@ -75,7 +48,6 @@ class CommentaireYsdad {
     this.dateBuild,
     this.page,
     this.langue,
-    this.position,
     this.images = const [],
     this.extra = const {},
   });
@@ -106,7 +78,6 @@ class CommentaireYsdad {
   /// Langue de l'appli (ex. « fr »).
   final String? langue;
 
-  final PositionCommentaire? position;
   final List<ImageJointe> images;
 
   /// Renseignements fournis par l'appli (ex. identifiant, pseudo).
@@ -132,7 +103,6 @@ class CommentaireYsdad {
       'texte': texte,
       'page': page,
       'langue': langue,
-      'position': position?.versMap(),
       'dateHeureAppareil': dateHeure.toIso8601String(),
       'nombreImages': images.length,
       'images': octets == null
@@ -163,8 +133,6 @@ class CommentaireYsdad {
       ..writeln('Plateforme : $plateforme');
     if (page != null) b.writeln('Page : $page');
     if (langue != null) b.writeln('Langue : $langue');
-    b.writeln('Position GPS : ${position?.texte ?? 'non disponible'}');
-    if (position != null) b.writeln(position!.lienCarte);
     if (images.isNotEmpty) {
       b.writeln('Images : ${images.length} (non jointes à ce courriel)');
     }

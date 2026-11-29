@@ -8,12 +8,11 @@ L'usager peut la **déplacer du doigt** (la position est mémorisée) et la touc
 - commentaire (3 caractères minimum, sinon un message d'aide s'affiche) ;
 - images jointes facultatives (5 au plus) : **Photo**, **Fichier**, et en version web **Coller**,
   **glisser-déposer** ou **Ctrl+V** ; les images sont réduites automatiquement ;
-- position GPS (latitude, longitude), si l'usager l'accepte ;
 - **Annuler** (demande confirmation si quelque chose est écrit) et **Envoyer** (vert, désactivé tant que
   le type et le texte ne sont pas valides).
 
 Chaque commentaire arrive par courriel dans **4ysdad@gmail.com** avec le nom de l'appli, la version,
-la plateforme, le type, le texte, le GPS et les images. L'adresse personnelle n'est jamais utilisée.
+la plateforme, le type, le texte et les images. L'adresse personnelle n'est jamais utilisée.
 
 ![Bulle](capture-bulle.png) ![Fenêtre Commentaire](capture-fenetre.png)
 
@@ -96,17 +95,7 @@ côté serveur) avec les images en pièces jointes, puis note `courriel.statut` 
 
 Aucun secret n'est dans ce dépôt (public).
 
-## Android : position GPS
-
-Ajouter dans `android/app/src/main/AndroidManifest.xml` :
-```xml
-<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
-```
-Sans cette ligne, le commentaire part quand même, avec « Position non disponible ».
-Pensez à déclarer la position (facultative) dans la politique de confidentialité et la section
-« Sécurité des données » de Google Play. Pour ne pas demander la position : `avecPosition: false`.
-
 ## iPhone
 
-Dans `ios/Runner/Info.plist` : `NSLocationWhenInUseUsageDescription`, `NSCameraUsageDescription`
+Dans `ios/Runner/Info.plist` : `NSCameraUsageDescription`
 et `NSPhotoLibraryUsageDescription`.

@@ -22,7 +22,6 @@ void main() {
     YsdadCommentaire.configurer(
       nomAppli: 'Appli test',
       navigatorKey: cle,
-      avecPosition: false,
       envoyeur: (c) async => recus.add(c),
       infosSupplementaires: () async => {'uid': 'abc'},
     );
@@ -101,6 +100,8 @@ void main() {
     expect(c.extra['uid'], 'abc');
     expect(c.sujet, '[Appli test] 🐛 Bogue — 1.2.3+45');
     expect(c.versMap()['destinataire'], '4ysdad@gmail.com');
+    expect(c.versMap().containsKey('position'), isFalse);
+    expect(c.versTexte(), isNot(contains('Position GPS')));
 
     expect(find.text('Commentaire envoyé'), findsOneWidget);
     await tester.tap(find.text('Fermer'));

@@ -20,9 +20,6 @@ class YsdadCommentaireTextes {
     required this.fichier,
     required this.coller,
     required this.zoneDepot,
-    required this.positionGps,
-    required this.positionEnCours,
-    required this.positionAbsente,
     required this.annuler,
     required this.envoyer,
     required this.aideEnvoyer,
@@ -56,9 +53,6 @@ class YsdadCommentaireTextes {
   final String fichier;
   final String coller;
   final String zoneDepot;
-  final String positionGps;
-  final String positionEnCours;
-  final String positionAbsente;
   final String annuler;
   final String envoyer;
   final String aideEnvoyer;
@@ -99,9 +93,6 @@ class YsdadCommentaireTextes {
     fichier: 'Fichier',
     coller: 'Coller',
     zoneDepot: 'Glissez-déposez une image ici, ou Ctrl+V pour coller',
-    positionGps: 'Position GPS',
-    positionEnCours: 'Recherche de la position…',
-    positionAbsente: 'Position non disponible',
     annuler: 'Annuler',
     envoyer: 'Envoyer',
     aideEnvoyer:
@@ -145,9 +136,6 @@ class YsdadCommentaireTextes {
     fichier: 'File',
     coller: 'Paste',
     zoneDepot: 'Drag and drop an image here, or Ctrl+V to paste',
-    positionGps: 'GPS position',
-    positionEnCours: 'Finding position…',
-    positionAbsente: 'Position not available',
     annuler: 'Cancel',
     envoyer: 'Send',
     aideEnvoyer: 'Select a type and enter a comment (min. 3 characters)',
@@ -190,9 +178,6 @@ class YsdadCommentaireTextes {
     fichier: 'Archivo',
     coller: 'Pegar',
     zoneDepot: 'Arrastre una imagen aquí, o Ctrl+V para pegar',
-    positionGps: 'Posición GPS',
-    positionEnCours: 'Buscando la posición…',
-    positionAbsente: 'Posición no disponible',
     annuler: 'Cancelar',
     envoyer: 'Enviar',
     aideEnvoyer:

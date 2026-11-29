@@ -1,3 +1,8 @@
+## 1.1.0
+- Retrait complet de la position GPS (t195u) : ce n'est pas nécessaire pour un
+  commentaire. Plus de permission, plus de champ Firestore, plus de ligne dans
+  le courriel, plus de textes fr/en/es, plus de dépendance `geolocator`.
+
 ## 1.0.0
 - Première version (29 nov. 2026, t186u à t188u) : bulle flottante déplaçable en avant-plan de toute l'appli
   (phylactère avec roue d'engrenage, bleu par défaut), position mémorisée ; ou une bulle par page.

@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -37,8 +36,6 @@ class _YsdadCommentaireDialogueState extends State<YsdadCommentaireDialogue> {
   final _images = <ImageJointe>[];
 
   TypeCommentaire? _type;
-  PositionCommentaire? _position;
-  bool _chercheRecherche = false;
   bool _envoi = false;
   bool _survol = false;
   int _traitements = 0;
@@ -55,7 +52,6 @@ class _YsdadCommentaireDialogueState extends State<YsdadCommentaireDialogue> {
   void initState() {
     super.initState();
     _texte.addListener(() => setState(() {}));
-    if (_cfg.avecPosition) _chercherPosition();
     if (_cfg.avecImages && EcouteurImagesWeb.disponible) {
       _ecouteur.demarrer(
         surImage: _ajouterOctets,
@@ -71,40 +67,6 @@ class _YsdadCommentaireDialogueState extends State<YsdadCommentaireDialogue> {
     _ecouteur.arreter();
     _texte.dispose();
     super.dispose();
-  }
-
-  // ---------------------------------------------------------------- GPS
-
-  Future<void> _chercherPosition() async {
-    setState(() => _chercheRecherche = true);
-    try {
-      if (!kIsWeb && !await Geolocator.isLocationServiceEnabled()) return;
-      var permission = await Geolocator.checkPermission();
-      if (permission == LocationPermission.denied) {
-        permission = await Geolocator.requestPermission();
-      }
-      if (permission == LocationPermission.denied ||
-          permission == LocationPermission.deniedForever) {
-        return;
-      }
-      final p = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.low,
-          timeLimit: Duration(seconds: 8),
-        ),
-      );
-      if (mounted) {
-        setState(() => _position = PositionCommentaire(
-              latitude: p.latitude,
-              longitude: p.longitude,
-              precision: p.accuracy,
-            ));
-      }
-    } catch (e) {
-      debugPrint('ysdad_commentaire : position indisponible ($e)');
-    } finally {
-      if (mounted) setState(() => _chercheRecherche = false);
-    }
   }
 
   // ------------------------------------------------------------- images
@@ -210,7 +172,6 @@ class _YsdadCommentaireDialogueState extends State<YsdadCommentaireDialogue> {
       dateHeure: DateTime.now(),
       page: widget.page,
       langue: langue,
-      position: _position,
       images: List.unmodifiable(_images),
       extra: extra,
     );
@@ -382,10 +343,6 @@ class _YsdadCommentaireDialogueState extends State<YsdadCommentaireDialogue> {
                       if (_cfg.avecImages) ...[
                         const SizedBox(height: 14),
                         _zoneImages(t, accent),
-                      ],
-                      if (_cfg.avecPosition) ...[
-                        const SizedBox(height: 14),
-                        _lignePosition(t),
                       ],
                       if (_avis != null) ...[
                         const SizedBox(height: 10),
@@ -587,21 +544,6 @@ class _YsdadCommentaireDialogueState extends State<YsdadCommentaireDialogue> {
               child: const Icon(Icons.close, size: 16, color: Colors.white),
             ),
           ),
-        ),
-      ],
-    );
-  }
-
-  Widget _lignePosition(YsdadCommentaireTextes t) {
-    final texte = _chercheRecherche
-        ? t.positionEnCours
-        : (_position?.texte ?? t.positionAbsente);
-    return Row(
-      children: [
-        const Text('📍 '),
-        Text('${t.positionGps} : ', style: const TextStyle(fontWeight: FontWeight.w600)),
-        Expanded(
-          child: Text(texte, style: const TextStyle(color: Colors.white70, fontSize: 13)),
         ),
       ],
     );
