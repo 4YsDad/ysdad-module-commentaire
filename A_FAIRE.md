@@ -26,8 +26,12 @@
 
 ## En attente de Patrick
 
-- Créer le mot de passe d'application Gmail de 4ysdad@gmail.com (validation en deux étapes requise).
-- Feu vert pour déployer la fonction et les règles dans chaque projet Firebase (Jeu du 12 en premier).
+- Feu vert pour déployer la fonction et les règles dans chaque autre projet Firebase.
+- Courriels envoyés de 4ysdad à 4ysdad : Gmail les marque lus, sans notification (à décider).
+
+## Déploiements
+
+- Jeu du 12 (projet jeu-du-12) : 29 nov. 2026, 15 h 14, avec l'accord de Patrick. Test réel reçu dans 4ysdad.
 
 ## Plus tard
 
