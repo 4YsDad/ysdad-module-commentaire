@@ -63,12 +63,6 @@ export function sujetDe(d: Record<string, unknown>): string {
 
 export function htmlDe(d: Record<string, unknown>, nbImages: number): string {
   const couleur = COULEURS[String(d.type)] ?? '#1E6FD9';
-  const pos = d.position as { latitude?: number; longitude?: number; precision?: number } | null;
-  const gps =
-    pos && typeof pos.latitude === 'number' && typeof pos.longitude === 'number'
-      ? `<a href="https://www.google.com/maps?q=${pos.latitude},${pos.longitude}">📍 ${pos.latitude.toFixed(6)}, ${pos.longitude.toFixed(6)}</a>` +
-        (typeof pos.precision === 'number' ? ` (± ${Math.round(pos.precision)} m)` : '')
-      : 'Non disponible';
   const extra = (d.extra ?? {}) as Record<string, unknown>;
   const lignes: Array<[string, string]> = [
     ['Appli', echapper(d.appli)],
@@ -76,7 +70,6 @@ export function htmlDe(d: Record<string, unknown>, nbImages: number): string {
     ['Plateforme', echapper(d.plateforme)],
     ['Page', echapper(d.page ?? '—')],
     ['Langue', echapper(d.langue ?? '—')],
-    ['Position GPS', gps],
     ['Date (appareil)', echapper(d.dateHeureAppareil)],
     ...Object.entries(extra).map(([k, v]) => [echapper(k), echapper(v)] as [string, string]),
   ];

@@ -44,7 +44,6 @@ class YsdadCommentaire {
     Color couleurIcone = Colors.white,
     double tailleBulle = 52,
     double opaciteBulle = 0.92,
-    bool avecPosition = true,
     bool avecImages = true,
     int imagesMax = 5,
     int octetsMaxTotal = 850 * 1024,
@@ -59,7 +58,6 @@ class YsdadCommentaire {
       couleurIcone: couleurIcone,
       tailleBulle: tailleBulle,
       opaciteBulle: opaciteBulle,
-      avecPosition: avecPosition,
       avecImages: avecImages,
       imagesMax: imagesMax,
       octetsMaxTotal: octetsMaxTotal,
@@ -124,7 +122,6 @@ class YsdadCommentaireConfig {
     this.couleurIcone = Colors.white,
     this.tailleBulle = 52,
     this.opaciteBulle = 0.92,
-    this.avecPosition = true,
     this.avecImages = true,
     this.imagesMax = 5,
     this.octetsMaxTotal = 850 * 1024,
@@ -142,7 +139,6 @@ class YsdadCommentaireConfig {
   final Color couleurIcone;
   final double tailleBulle;
   final double opaciteBulle;
-  final bool avecPosition;
   final bool avecImages;
   final int imagesMax;
   final int octetsMaxTotal;

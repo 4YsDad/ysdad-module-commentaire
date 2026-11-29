@@ -6,7 +6,7 @@
         && request.resource.data.keys().hasOnly([
              'destinataire', 'appli', 'version', 'dateBuild', 'plateforme',
              'type', 'typeLibelle', 'emoji', 'texte', 'page', 'langue',
-             'position', 'dateHeureAppareil', 'nombreImages', 'images',
+             'dateHeureAppareil', 'nombreImages', 'images',
              'extra', 'uid', 'creeLe'])
         && request.resource.data.texte is string
         && request.resource.data.texte.size() >= 3

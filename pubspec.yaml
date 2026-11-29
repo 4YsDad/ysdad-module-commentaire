@@ -1,6 +1,6 @@
 name: ysdad_commentaire
-description: "Module Ysdad « Commentaire » : bulle flottante déplaçable qui permet aux usagers d'envoyer un commentaire au programmeur (4ysdad@gmail.com), avec type, texte, images et position GPS."
-version: 1.0.0
+description: "Module Ysdad « Commentaire » : bulle flottante déplaçable qui permet aux usagers d'envoyer un commentaire au programmeur (4ysdad@gmail.com), avec type, texte et images."
+version: 1.1.0
 publish_to: none
 repository: https://github.com/4YsDad/ysdad-module-commentaire
 
@@ -14,7 +14,6 @@ dependencies:
   shared_preferences: ">=2.2.0 <3.0.0"
   package_info_plus: ">=8.0.0 <11.0.0"
   url_launcher: ">=6.2.0 <7.0.0"
-  geolocator: ">=12.0.0 <15.0.0"
   image_picker: ">=1.1.0 <2.0.0"
   image: ">=4.2.0 <5.0.0"
   web: ">=1.0.0 <2.0.0"

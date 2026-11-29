@@ -25,14 +25,11 @@
   textes fr/en/es, champ Firestore, documentation, permission Android et clé iOS,
   et la ligne « Position GPS » dans le courriel. Toutes les applis en bénéficieront.
 
-## À faire
-
-- [ ] Retirer complètement la position GPS du module (t195u).
-
 ## Fait
 
 - [x] Paquet `ysdad_commentaire` v1.0.0 (bulle, fenêtre, images, GPS, textes fr/en/es, tests)
 - [x] Fonction Firebase de référence et extrait de règles (`backend/`)
+- [x] v1.1.0 : retrait complet de la position GPS (t195u)
 
 ## En attente de Patrick
 
